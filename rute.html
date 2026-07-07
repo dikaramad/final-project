@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrailRun ID — Rute Lari</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark tr-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="flag-dot"></span>TrailRun<span class="text-flag">ID</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link active" href="rute.html">Rute Lari</a></li>
+        <li class="nav-item"><a class="nav-link" href="edukasi.html">Edukasi & Gear</a></li>
+        <li class="nav-item"><a class="nav-link" href="kalkulator.html">Kalkulator</a></li>
+        <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        <li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li>
+      </ul>
+      <button id="themeToggleBtn" class="theme-toggle ms-lg-3 mt-2 mt-lg-0" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </div>
+</nav>
+
+<header class="contour-hero" style="padding:3.6rem 0 3rem;">
+  <div class="contour-lines"></div>
+  <div class="container position-relative">
+    <span class="hero-kicker">12 Rute Terdokumentasi</span>
+    <h1 style="font-size:clamp(2rem,4.6vw,3.2rem)">Rute & Elevasi Trail</h1>
+    <p class="lead mb-0" style="max-width:600px; color:rgba(255,255,255,.85)">Dari fun trail 7K sampai ultra 120K — pilih medan sesuai jam terbang dan target latihanmu.</p>
+  </div>
+</header>
+<svg class="elev-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46 L0 30 L60 22 L140 34 L220 12 L300 26 L400 6 L520 24 L620 10 L720 28 L820 16 L940 30 L1040 8 L1120 22 L1200 14 L1200 46 Z"/></svg>
+
+<main class="container section">
+
+  <div class="row g-3 align-items-end mb-4" id="filterBar">
+    <div class="col-md-5">
+      <label class="form-label">Cari rute atau lokasi</label>
+      <input type="text" id="searchRoute" class="form-control" placeholder="Contoh: Lawu, Merapi, Bromo...">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Tingkat kesulitan</label>
+      <select id="filterDifficulty" class="form-select">
+        <option value="all">Semua tingkat</option>
+        <option value="easy">Mudah</option>
+        <option value="moderate">Menengah</option>
+        <option value="hard">Hard</option>
+        <option value="extreme">Extreme</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-flag w-100" onclick="resetFilter()">Reset Filter</button>
+    </div>
+  </div>
+
+  <p class="text-soft small" id="routeCount">Menampilkan 12 dari 12 rute</p>
+
+  <div class="row g-4" id="routeGrid">
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="siksorogo lawu ultra karanganyar jawa tengah" data-diff="extreme">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('assets/img/lawu.jpg')">
+          <span class="badge badge-diff extreme badge-diff">Extreme</span>
+        </div>
+        <div class="route-body">
+          <h5>Siksorogo Lawu Ultra</h5>
+          <div class="text-soft small mb-1">Karanganyar, Jawa Tengah</div>
+          <div class="route-meta">
+            <div><b>120 km</b>Jarak</div>
+            <div><b>±8.000 m</b>Elevasi</div>
+            <div><b>36 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 30 L20 22 L40 26 L60 8 L80 18 L100 4 L120 20 L140 10 L160 24 L180 14 L200 28 L200 34 L0 34 Z"/>
+            <path d="M0 30 L20 22 L40 26 L60 8 L80 18 L100 4 L120 20 L140 10 L160 24 L180 14 L200 28"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Rute ultra terberat komunitas: tanjakan vulkanik curam, malam hari panjang, dan titik air terbatas setelah km-70.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="mt merapi trail yogyakarta" data-diff="hard">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/merapi.jpg')">
+          <span class="badge badge-diff hard">Hard</span>
+        </div>
+        <div class="route-body">
+          <h5>Mt. Merapi Trail</h5>
+          <div class="text-soft small mb-1">Sleman, Yogyakarta</div>
+          <div class="route-meta">
+            <div><b>21 km</b>Jarak</div>
+            <div><b>±1.500 m</b>Elevasi</div>
+            <div><b>8 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 28 L30 20 L60 24 L90 10 L120 18 L150 6 L180 16 L200 22 L200 34 L0 34 Z"/>
+            <path d="M0 28 L30 20 L60 24 L90 10 L120 18 L150 6 L180 16 L200 22"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Favorit untuk latihan akhir pekan: pasir vulkanik, jalur berbatu, dan sunrise di punggungan barat.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="bromo savana loop probolinggo jawa timur" data-diff="moderate">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/bromo.JPG')">
+          <span class="badge badge-diff moderate">Menengah</span>
+        </div>
+        <div class="route-body">
+          <h5>Bromo Savana Loop</h5>
+          <div class="text-soft small mb-1">Probolinggo, Jawa Timur</div>
+          <div class="route-meta">
+            <div><b>15 km</b>Jarak</div>
+            <div><b>±650 m</b>Elevasi</div>
+            <div><b>5 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 26 L40 22 L80 24 L120 14 L160 18 L200 10 L200 34 L0 34 Z"/>
+            <path d="M0 26 L40 22 L80 24 L120 14 L160 18 L200 10"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Medan berpasir landai melewati savana Teletubbies, cocok untuk latihan tempo dan pelari yang naik level dari 5K.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="curug cikaracak loop bogor jawa barat" data-diff="easy">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/curug.jpeg')">
+          <span class="badge badge-diff easy">Mudah</span>
+        </div>
+        <div class="route-body">
+          <h5>Curug Cikaracak Loop</h5>
+          <div class="text-soft small mb-1">Bogor, Jawa Barat</div>
+          <div class="route-meta">
+            <div><b>7 km</b>Jarak</div>
+            <div><b>±220 m</b>Elevasi</div>
+            <div><b>2 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 24 L50 20 L100 22 L150 16 L200 18 L200 34 L0 34 Z"/>
+            <path d="M0 24 L50 20 L100 22 L150 16 L200 18"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Rute pemula ramah keluarga menyusuri sungai dan air terjun kecil, jalur teduh dan mudah diikuti.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="rinjani rim trail lombok nusa tenggara barat" data-diff="extreme">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/rim_rinjani.jpg')">
+          <span class="badge badge-diff extreme">Extreme</span>
+        </div>
+        <div class="route-body">
+          <h5>Rinjani Rim Trail</h5>
+          <div class="text-soft small mb-1">Lombok, Nusa Tenggara Barat</div>
+          <div class="route-meta">
+            <div><b>50 km</b>Jarak</div>
+            <div><b>±4.200 m</b>Elevasi</div>
+            <div><b>18 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 30 L25 24 L50 28 L75 12 L100 20 L125 4 L150 16 L175 8 L200 22 L200 34 L0 34 Z"/>
+            <path d="M0 30 L25 24 L50 28 L75 12 L100 20 L125 4 L150 16 L175 8 L200 22"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Menyusuri bibir kaldera dengan pemandangan Danau Segara Anak — angin kencang dan eksposur tebing jadi tantangan utama.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="dieng plateau trail wonosobo jawa tengah" data-diff="moderate">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/dieng.jpg')">
+          <span class="badge badge-diff moderate">Menengah</span>
+        </div>
+        <div class="route-body">
+          <h5>Dieng Plateau Trail</h5>
+          <div class="text-soft small mb-1">Wonosobo, Jawa Tengah</div>
+          <div class="route-meta">
+            <div><b>18 km</b>Jarak</div>
+            <div><b>±900 m</b>Elevasi</div>
+            <div><b>6 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 26 L35 18 L70 24 L105 12 L140 20 L175 8 L200 16 L200 34 L0 34 Z"/>
+            <path d="M0 26 L35 18 L70 24 L105 12 L140 20 L175 8 L200 16"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Suhu dingin sepanjang jalur, tanjakan pendek berulang antar dataran tinggi — latihan interval alami yang bagus.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="dieng caldera race wonosobo jawa tengah" data-diff="extreme">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/caldera.jpeg')">
+          <span class="badge badge-diff extreme">Extreme</span>
+        </div>
+        <div class="route-body">
+          <h5>Dieng Caldera Race</h5>
+          <div class="text-soft small mb-1">Wonosobo, Jawa Tengah</div>
+          <div class="route-meta">
+            <div><b>85 km</b>Jarak</div>
+            <div><b>±6.030 m</b>Elevasi</div>
+            <div><b>26 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 28 L20 20 L40 24 L60 10 L80 22 L100 6 L120 18 L140 8 L160 22 L180 12 L200 26 L200 34 L0 34 Z"/>
+            <path d="M0 28 L20 20 L40 24 L60 10 L80 22 L100 6 L120 18 L140 8 L160 22 L180 12 L200 26"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Start/finish di Tambi Tea Resort, melintasi Gunung Sindoro, Sikendil, Sibuthak, Prau, Pakuwaja, dan Bismo — udara dingin tajam sepanjang jalur ketinggian.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="mantra 116 arjuno welirang pasuruan malang jawa timur" data-diff="extreme">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/mantra.jpg')">
+          <span class="badge badge-diff extreme">Extreme</span>
+        </div>
+        <div class="route-body">
+          <h5>Mantra 116</h5>
+          <div class="text-soft small mb-1">Pasuruan–Malang, Jawa Timur</div>
+          <div class="route-meta">
+            <div><b>116 km</b>Jarak</div>
+            <div><b>±7.528 m</b>Elevasi</div>
+            <div><b>33 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 30 L20 22 L40 28 L60 12 L80 20 L100 4 L120 18 L140 8 L160 24 L180 14 L200 28 L200 34 L0 34 Z"/>
+            <path d="M0 30 L20 22 L40 28 L60 12 L80 20 L100 4 L120 18 L140 8 L160 24 L180 14 L200 28"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Ultra trail legendaris melintasi kompleks gunung berapi Arjuno-Welirang di atas 3.000 mdpl, start/finish di Kaliandra Resort, Prigen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="bts 100 bromo tengger semeru jawa timur" data-diff="extreme">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/bts.jpg')">
+          <span class="badge badge-diff extreme">Extreme</span>
+        </div>
+        <div class="route-body">
+          <h5>BTS 100</h5>
+          <div class="text-soft small mb-1">Bromo Tengger Semeru, Jawa Timur</div>
+          <div class="route-meta">
+            <div><b>100 km</b>Jarak</div>
+            <div><b>±6.500 m</b>Elevasi</div>
+            <div><b>30 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 26 L20 20 L40 24 L60 10 L80 18 L100 6 L120 16 L140 8 L160 20 L180 12 L200 24 L200 34 L0 34 Z"/>
+            <path d="M0 26 L20 20 L40 24 L60 10 L80 18 L100 6 L120 16 L140 8 L160 20 L180 12 L200 24"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Menyusuri lautan pasir vulkanik Bromo (2.200 mdpl), hutan, savana, dan tepian Ranu Kumbolo dengan latar Gunung Semeru.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="rinjani 100 sembalun lombok nusa tenggara barat" data-diff="extreme">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/rinjani100.jpg')">
+          <span class="badge badge-diff extreme">Extreme</span>
+        </div>
+        <div class="route-body">
+          <h5>Rinjani 100</h5>
+          <div class="text-soft small mb-1">Sembalun, Lombok, NTB</div>
+          <div class="route-meta">
+            <div><b>100 km</b>Jarak</div>
+            <div><b>±12.340 m</b>Elevasi</div>
+            <div><b>40 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 32 L20 24 L40 30 L60 10 L80 22 L100 2 L120 18 L140 6 L160 26 L180 14 L200 28 L200 34 L0 34 Z"/>
+            <path d="M0 32 L20 24 L40 30 L60 10 L80 22 L100 2 L120 18 L140 6 L160 26 L180 14 L200 28"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Mengitari punggungan Gunung Rinjani (3.726 mdpl) — hutan hujan tropis, tebing eksposur, dan salah satu ultra terberat di Asia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="merbabu skyrace getasan semarang jawa tengah" data-diff="hard">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/merbabu.jpeg')">
+          <span class="badge badge-diff hard">Hard</span>
+        </div>
+        <div class="route-body">
+          <h5>Merbabu Skyrace</h5>
+          <div class="text-soft small mb-1">Getasan, Semarang, Jawa Tengah</div>
+          <div class="route-meta">
+            <div><b>50 km</b>Jarak</div>
+            <div><b>±6.188 m</b>Elevasi</div>
+            <div><b>24 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 28 L25 20 L50 26 L75 8 L100 18 L125 4 L150 16 L175 10 L200 22 L200 34 L0 34 Z"/>
+            <path d="M0 28 L25 20 L50 26 L75 8 L100 18 L125 4 L150 16 L175 10 L200 22"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">Basecamp Thekelan menuju punggungan savana Merbabu (3.145 mdpl) — jalur teknikal, tebing menggantung, bagian kalender ITRA/UTMB.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 route-item" data-name="btr ultra mt batur kintamani bali" data-diff="extreme">
+      <div class="card route-card card-hover h-100">
+        <div class="route-media" style="background-image:url('/assets/img/batur.jpg')">
+          <span class="badge badge-diff extreme">Extreme</span>
+        </div>
+        <div class="route-body">
+          <h5>BTR Ultra Mt. Batur</h5>
+          <div class="text-soft small mb-1">Kintamani, Bali</div>
+          <div class="route-meta">
+            <div><b>106 km</b>Jarak</div>
+            <div><b>±7.244 m</b>Elevasi</div>
+            <div><b>34 jam</b>Cut-off</div>
+          </div>
+          <svg class="sparkline" viewBox="0 0 200 34" preserveAspectRatio="none">
+            <path class="fill" d="M0 30 L20 24 L40 28 L60 14 L80 20 L100 6 L120 16 L140 10 L160 22 L180 12 L200 26 L200 34 L0 34 Z"/>
+            <path d="M0 30 L20 24 L40 28 L60 14 L80 20 L100 6 L120 16 L140 10 L160 22 L180 12 L200 26"/>
+          </svg>
+          <p class="text-soft small mt-2 mb-0">"Volcano to Volcano": dari kaldera Gunung Batur menuju ladang lava hitam, Gunung Abang, hingga lereng Gunung Agung.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="emptyState" class="text-center py-5 d-none">
+    <p class="text-soft mb-0">Tidak ada rute yang cocok dengan pencarianmu. Coba kata kunci lain.</p>
+  </div>
+
+  <hr class="my-5">
+
+  <h2 class="section-title">Tabel Komparasi Cepat</h2>
+  <p class="section-lede mb-4">Bandingkan spesifikasi utama sebelum menentukan rute latihan minggu ini.</p>
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle bg-surface">
+      <thead>
+        <tr>
+          <th>Nama Rute</th>
+          <th>Lokasi</th>
+          <th>Jarak</th>
+          <th>Elevasi Gain</th>
+          <th>Cut-off</th>
+          <th>Tingkat Kesulitan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Rinjani 100</strong></td><td>Lombok</td><td>100 km</td><td>±12.340 m</td><td>40 jam</td><td><span class="badge badge-diff extreme">Extreme</span></td></tr>
+        <tr><td><strong>Mantra 116</strong></td><td>Pasuruan–Malang</td><td>116 km</td><td>±7.528 m</td><td>33 jam</td><td><span class="badge badge-diff extreme">Extreme</span></td></tr>
+        <tr><td><strong>BTR Ultra Mt. Batur</strong></td><td>Kintamani, Bali</td><td>106 km</td><td>±7.244 m</td><td>34 jam</td><td><span class="badge badge-diff extreme">Extreme</span></td></tr>
+        <tr><td><strong>Siksorogo Lawu Ultra</strong></td><td>Karanganyar</td><td>120 km</td><td>±8.000 m</td><td>36 jam</td><td><span class="badge badge-diff extreme">Extreme</span></td></tr>
+        <tr><td><strong>Dieng Caldera Race</strong></td><td>Wonosobo</td><td>85 km</td><td>±6.030 m</td><td>26 jam</td><td><span class="badge badge-diff extreme">Extreme</span></td></tr>
+        <tr><td><strong>BTS 100</strong></td><td>Bromo Tengger Semeru</td><td>100 km</td><td>±6.500 m</td><td>30 jam</td><td><span class="badge badge-diff extreme">Extreme</span></td></tr>
+        <tr><td><strong>Rinjani Rim Trail</strong></td><td>Lombok</td><td>50 km</td><td>±4.200 m</td><td>18 jam</td><td><span class="badge badge-diff extreme">Extreme</span></td></tr>
+        <tr><td><strong>Merbabu Skyrace</strong></td><td>Semarang</td><td>50 km</td><td>±6.188 m</td><td>24 jam</td><td><span class="badge badge-diff hard">Hard</span></td></tr>
+        <tr><td><strong>Mt. Merapi Trail</strong></td><td>Yogyakarta</td><td>21 km</td><td>±1.500 m</td><td>8 jam</td><td><span class="badge badge-diff hard">Hard</span></td></tr>
+        <tr><td><strong>Dieng Plateau Trail</strong></td><td>Wonosobo</td><td>18 km</td><td>±900 m</td><td>6 jam</td><td><span class="badge badge-diff moderate">Menengah</span></td></tr>
+        <tr><td><strong>Bromo Savana Loop</strong></td><td>Probolinggo</td><td>15 km</td><td>±650 m</td><td>5 jam</td><td><span class="badge badge-diff moderate">Menengah</span></td></tr>
+        <tr><td><strong>Curug Cikaracak Loop</strong></td><td>Bogor</td><td>7 km</td><td>±220 m</td><td>2 jam</td><td><span class="badge badge-diff easy">Mudah</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer class="tr-footer">
+  <div class="container text-center">
+    <p class="mb-0 small">&copy; 2026 TrailRun ID</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // JS: Filter & pencarian rute (real-time)
+  const searchInput = document.getElementById('searchRoute');
+  const diffSelect = document.getElementById('filterDifficulty');
+  const items = Array.from(document.querySelectorAll('.route-item'));
+  const countLabel = document.getElementById('routeCount');
+  const emptyState = document.getElementById('emptyState');
+
+  function applyFilter() {
+    const q = searchInput.value.trim().toLowerCase();
+    const diff = diffSelect.value;
+    let visible = 0;
+
+    items.forEach(item => {
+      const matchesText = item.dataset.name.includes(q);
+      const matchesDiff = diff === 'all' || item.dataset.diff === diff;
+      const show = matchesText && matchesDiff;
+      item.classList.toggle('d-none', !show);
+      if (show) visible++;
+    });
+
+    countLabel.textContent = `Menampilkan ${visible} dari ${items.length} rute`;
+    emptyState.classList.toggle('d-none', visible !== 0);
+  }
+
+  function resetFilter() {
+    searchInput.value = '';
+    diffSelect.value = 'all';
+    applyFilter();
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  diffSelect.addEventListener('change', applyFilter);
+</script>
+</body>
+</html>

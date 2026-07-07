@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrailRun ID - Profil Tim</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark tr-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="flag-dot"></span>TrailRun<span class="text-flag">ID</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="rute.html">Rute Lari</a></li>
+        <li class="nav-item"><a class="nav-link" href="edukasi.html">Edukasi & Gear</a></li>
+        <li class="nav-item"><a class="nav-link" href="kalkulator.html">Kalkulator</a></li>
+        <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        <li class="nav-item"><a class="nav-link active" href="profile.html">Profil</a></li>
+      </ul>
+      <button id="themeToggleBtn" class="theme-toggle ms-lg-3 mt-2 mt-lg-0" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </div>
+</nav>
+
+<header class="contour-hero" style="padding:3.6rem 0 3rem;">
+  <div class="contour-lines"></div>
+  <div class="container position-relative">
+    <span class="hero-kicker">Final Project PPW</span>
+    <h1 style="font-size:clamp(2rem,4.6vw,3.2rem)">Tim di Balik TrailRun ID</h1>
+    <p class="lead mb-0" style="max-width:600px; color:rgba(255,255,255,.85)">Website ini dirancang dan dikembangkan oleh dua mahasiswa sebagai proyek akhir mata kuliah Pengenalan Perancangan Web.</p>
+  </div>
+</header>
+<svg class="elev-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46 L0 30 L60 22 L140 34 L220 12 L300 26 L400 6 L520 24 L620 10 L720 28 L820 16 L940 30 L1040 8 L1120 22 L1200 14 L1200 46 Z"/></svg>
+
+<main class="section">
+  <div class="container">
+
+    <div class="row justify-content-center g-4 mb-5">
+
+      <div class="col-md-5">
+        <div class="card card-hover h-100 text-center p-4">
+          <img src="assets/img/rama.jpeg"
+               alt="Foto Ramadan Ardiansyah" class="profile-photo mx-auto" style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid var(--flag);margin-bottom:1rem;">
+          <div class="card-body">
+            <span class="badge mb-2" style="background:var(--flag);">UI Developer</span>
+            <h4 class="card-title mb-1 font-display" style="font-size:1.5rem;">Ramadan Ardiansyah</h4>
+            <p class="text-soft mono small mb-2">NIM 25.12.3498</p>
+            <p class="card-text text-soft">Bertanggung jawab atas desain antarmuka dan pengembangan halaman utama, rute lari, serta edukasi &amp; gear.</p>
+            <div class="mt-3 d-flex justify-content-center gap-3 small">
+              <a href="#" class="text-decoration-none">GitHub</a>
+              <a href="#" class="text-decoration-none">LinkedIn</a>
+              <a href="#" class="text-decoration-none">Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-5">
+        <div class="card card-hover h-100 text-center p-4">
+          <img src="assets/img/dika.jpeg"
+               alt="Foto Muhammad Dika Ramadani" class="profile-photo mx-auto" style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid var(--flag);margin-bottom:1rem;">
+          <div class="card-body">
+            <span class="badge mb-2" style="background:var(--sky);">Frontend Developer</span>
+            <h4 class="card-title mb-1 font-display" style="font-size:1.5rem;">Muhammad Dika Ramadani</h4>
+            <p class="text-soft mono small mb-2">NIM 25.12.3499</p>
+            <p class="card-text text-soft">Bertanggung jawab atas logika kalkulator, validasi formulir, dan pengembangan fitur interaktif dan profil.</p>
+            <div class="mt-3 d-flex justify-content-center gap-3 small">
+              <a href="#" class="text-decoration-none">GitHub</a>
+              <a href="#" class="text-decoration-none">LinkedIn</a>
+              <a href="#" class="text-decoration-none">Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="eyebrow">Tentang Proyek</span>
+        <h2 class="section-title mt-2 mb-3">Kenapa TrailRun ID?</h2>
+        <p class="text-soft">TrailRun ID dibangun sebagai studi kasus proyek akhir Pemrograman Web (PPW), mensimulasikan
+        website komunitas trail &amp; ultra running yang fungsional — lengkap dengan konten rute, edukasi, kalkulator,
+        dan sistem pendaftaran event. Referensi desain dan struktur konten diadaptasi dari pola situs race resmi
+        di Indonesia agar hasil akhirnya terasa senyata mungkin.</p>
+        <div class="row g-3 mt-2">
+          <div class="col-6">
+            <div class="card p-3 text-center">
+              <b class="mono fs-4 text-flag d-block">6</b>
+              <span class="small text-soft">Halaman Website</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card p-3 text-center">
+              <b class="mono fs-4 text-flag d-block">3+</b>
+              <span class="small text-soft">Fitur JavaScript Interaktif</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="eyebrow">Tumpukan Teknologi</span>
+        <h2 class="section-title mt-2 mb-3">Dibangun Dengan</h2>
+        <ul class="list-group">
+          <li class="list-group-item bg-surface d-flex justify-content-between"><span>HTML5 &amp; CSS3</span><span class="text-soft small">Struktur &amp; styling</span></li>
+          <li class="list-group-item bg-surface d-flex justify-content-between"><span>Bootstrap 5</span><span class="text-soft small">Grid &amp; komponen responsif</span></li>
+          <li class="list-group-item bg-surface d-flex justify-content-between"><span>JavaScript (Vanilla)</span><span class="text-soft small">Kalkulator, validasi, filter, dark mode</span></li>
+          <li class="list-group-item bg-surface d-flex justify-content-between"><span>Custom Design System</span><span class="text-soft small">Palet, tipografi &amp; komponen khas TrailRun ID</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="tr-footer">
+  <div class="container text-center">
+    <p class="mb-0 small">&copy; 2026 TrailRun ID </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

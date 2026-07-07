@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrailRun ID — Kalkulator</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark tr-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="flag-dot"></span>TrailRun<span class="text-flag">ID</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="rute.html">Rute Lari</a></li>
+        <li class="nav-item"><a class="nav-link" href="edukasi.html">Edukasi & Gear</a></li>
+        <li class="nav-item"><a class="nav-link active" href="kalkulator.html">Kalkulator</a></li>
+        <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        <li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li>
+      </ul>
+      <button id="themeToggleBtn" class="theme-toggle ms-lg-3 mt-2 mt-lg-0" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </div>
+</nav>
+
+<header class="contour-hero" style="padding:3.6rem 0 3rem;">
+  <div class="contour-lines"></div>
+  <div class="container position-relative">
+    <span class="hero-kicker">Latihan Terukur</span>
+    <h1 style="font-size:clamp(2rem,4.6vw,3.2rem)">Kalkulator Pelari</h1>
+    <p class="lead mb-0" style="max-width:600px; color:rgba(255,255,255,.85)">Tiga alat bantu cepat: pace &amp; target waktu, kebutuhan hidrasi, dan estimasi waktu dengan penyesuaian elevasi.</p>
+  </div>
+</header>
+<svg class="elev-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46 L0 30 L60 22 L140 34 L220 12 L300 26 L400 6 L520 24 L620 10 L720 28 L820 16 L940 30 L1040 8 L1120 22 L1200 14 L1200 46 Z"/></svg>
+
+<main class="container section">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <ul class="nav nav-tabs mb-4" id="calcTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabPace" type="button">Pace &amp; Target</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabHidrasi" type="button">Kebutuhan Hidrasi</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabElevasi" type="button">Estimasi Waktu Elevasi</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+
+        <!-- TAB 1: Pace Calculator -->
+        <div class="tab-pane fade show active" id="tabPace">
+          <div class="card shadow-sm">
+            <div class="card-header" style="background:var(--forest-deep); color:#fff;">
+              <h4 class="mb-0 font-display" style="font-size:1.5rem">Kalkulator Pace &amp; Target Waktu</h4>
+            </div>
+            <div class="card-body">
+              <p class="text-soft small">Contoh: ingin sub-23 menit di jarak 5K? Masukkan Jarak 5, Menit 22, Detik 59.</p>
+              <div class="mb-3">
+                <label class="form-label">Jarak (Kilometer)</label>
+                <input type="number" id="jarak" class="form-control" placeholder="Contoh: 5">
+              </div>
+              <div class="row mb-3">
+                <div class="col">
+                  <label class="form-label">Target Menit</label>
+                  <input type="number" id="menit" class="form-control" placeholder="Menit">
+                </div>
+                <div class="col">
+                  <label class="form-label">Target Detik</label>
+                  <input type="number" id="detik" class="form-control" placeholder="Detik" value="0">
+                </div>
+              </div>
+              <button class="btn btn-flag w-100" onclick="hitungPace()">Hitung Pace</button>
+              <div id="hasilPace" class="mt-4 alert alert-info d-none text-center fs-5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Hydration Calculator -->
+        <div class="tab-pane fade" id="tabHidrasi">
+          <div class="card shadow-sm">
+            <div class="card-header" style="background:var(--forest-deep); color:#fff;">
+              <h4 class="mb-0 font-display" style="font-size:1.5rem">Kalkulator Kebutuhan Hidrasi</h4>
+            </div>
+            <div class="card-body">
+              <p class="text-soft small">Estimasi cairan &amp; elektrolit berdasarkan durasi lari dan suhu udara.</p>
+              <div class="mb-3">
+                <label class="form-label">Estimasi Durasi Lari (jam)</label>
+                <input type="number" id="durasi" class="form-control" placeholder="Contoh: 3.5" step="0.1">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Kondisi Suhu</label>
+                <select id="suhu" class="form-select">
+                  <option value="0.5">Sejuk / dataran tinggi (&lt;20°C)</option>
+                  <option value="0.7" selected>Normal (20–28°C)</option>
+                  <option value="1">Panas / terik (&gt;28°C)</option>
+                </select>
+              </div>
+              <button class="btn btn-flag w-100" onclick="hitungHidrasi()">Hitung Kebutuhan Cairan</button>
+              <div id="hasilHidrasi" class="mt-4 alert alert-info d-none text-center fs-5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Elevation-adjusted time -->
+        <div class="tab-pane fade" id="tabElevasi">
+          <div class="card shadow-sm">
+            <div class="card-header" style="background:var(--forest-deep); color:#fff;">
+              <h4 class="mb-0 font-display" style="font-size:1.5rem">Estimasi Waktu dengan Penyesuaian Elevasi</h4>
+            </div>
+            <div class="card-body">
+              <p class="text-soft small">Menggunakan estimasi kasar: setiap 100m elevation gain menambah waktu setara +10 menit pace datar (rule of thumb Naismith yang disederhanakan).</p>
+              <div class="mb-3">
+                <label class="form-label">Jarak Rute (km)</label>
+                <input type="number" id="jarakElv" class="form-control" placeholder="Contoh: 21">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Elevation Gain (meter)</label>
+                <input type="number" id="elevasiGain" class="form-control" placeholder="Contoh: 1500">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Pace Datar (menit/km)</label>
+                <input type="number" id="paceDatar" class="form-control" placeholder="Contoh: 6" step="0.1">
+              </div>
+              <button class="btn btn-flag w-100" onclick="hitungElevasi()">Hitung Estimasi Waktu</button>
+              <div id="hasilElevasi" class="mt-4 alert alert-info d-none text-center fs-5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="tr-footer">
+  <div class="container text-center">
+    <p class="mb-0 small">&copy; 2026 TrailRun ID</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+    // JS: Kalkulator Pace
+    function hitungPace() {
+        let jarak = parseFloat(document.getElementById('jarak').value);
+        let menit = parseInt(document.getElementById('menit').value) || 0;
+        let detik = parseInt(document.getElementById('detik').value) || 0;
+
+        if (isNaN(jarak) || jarak <= 0) {
+            alert("Harap masukkan jarak yang valid!");
+            return;
+        }
+
+        let totalWaktuMenit = menit + (detik / 60);
+        let paceDesimal = totalWaktuMenit / jarak;
+
+        let paceMenit = Math.floor(paceDesimal);
+        let paceDetik = Math.round((paceDesimal - paceMenit) * 60);
+
+        if (paceDetik === 60) {
+            paceMenit += 1;
+            paceDetik = 0;
+        }
+
+        let paceDetikFormat = paceDetik < 10 ? '0' + paceDetik : paceDetik;
+
+        let hasilDiv = document.getElementById('hasilPace');
+        hasilDiv.innerHTML = `Target Pace Kamu: <strong>${paceMenit}:${paceDetikFormat} /km</strong>`;
+        hasilDiv.classList.remove('d-none');
+    }
+
+    // JS: Kalkulator Hidrasi
+    function hitungHidrasi() {
+        let durasi = parseFloat(document.getElementById('durasi').value);
+        let faktorSuhu = parseFloat(document.getElementById('suhu').value);
+
+        if (isNaN(durasi) || durasi <= 0) {
+            alert("Harap masukkan estimasi durasi lari yang valid!");
+            return;
+        }
+
+        // Asumsi dasar 500-800ml/jam tergantung suhu
+        let literPerJam = 0.5 + faktorSuhu * 0.4;
+        let totalLiter = (durasi * literPerJam).toFixed(2);
+        let saltStick = Math.max(1, Math.round(durasi / 1.5));
+
+        let hasilDiv = document.getElementById('hasilHidrasi');
+        hasilDiv.innerHTML = `Perkiraan kebutuhan cairan: <strong>${totalLiter} liter</strong><br><span class="fs-6">± ${saltStick} tablet garam selama race</span>`;
+        hasilDiv.classList.remove('d-none');
+    }
+
+    // JS: Kalkulator Estimasi Waktu dengan Elevasi
+    function hitungElevasi() {
+        let jarak = parseFloat(document.getElementById('jarakElv').value);
+        let elevasi = parseFloat(document.getElementById('elevasiGain').value);
+        let paceDatar = parseFloat(document.getElementById('paceDatar').value);
+
+        if (isNaN(jarak) || jarak <= 0 || isNaN(elevasi) || elevasi < 0 || isNaN(paceDatar) || paceDatar <= 0) {
+            alert("Harap lengkapi semua kolom dengan angka yang valid!");
+            return;
+        }
+
+        let waktuDatarMenit = jarak * paceDatar;
+        let tambahanElevasiMenit = (elevasi / 100) * 10;
+        let totalMenit = waktuDatarMenit + tambahanElevasiMenit;
+
+        let jam = Math.floor(totalMenit / 60);
+        let sisaMenit = Math.round(totalMenit % 60);
+
+        let hasilDiv = document.getElementById('hasilElevasi');
+        hasilDiv.innerHTML = `Estimasi Waktu Tempuh: <strong>${jam} jam ${sisaMenit} menit</strong><br><span class="fs-6 text-soft">(waktu datar ${Math.round(waktuDatarMenit)} menit + penyesuaian elevasi ${Math.round(tambahanElevasiMenit)} menit)</span>`;
+        hasilDiv.classList.remove('d-none');
+    }
+</script>
+</body>
+</html>

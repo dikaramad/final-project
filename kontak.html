@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrailRun ID — Kontak & Daftar</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark tr-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="flag-dot"></span>TrailRun<span class="text-flag">ID</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="rute.html">Rute Lari</a></li>
+        <li class="nav-item"><a class="nav-link" href="edukasi.html">Edukasi & Gear</a></li>
+        <li class="nav-item"><a class="nav-link" href="kalkulator.html">Kalkulator</a></li>
+        <li class="nav-item"><a class="nav-link active" href="kontak.html">Kontak</a></li>
+        <li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li>
+      </ul>
+      <button id="themeToggleBtn" class="theme-toggle ms-lg-3 mt-2 mt-lg-0" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </div>
+</nav>
+
+<header class="contour-hero" style="padding:3.6rem 0 3rem;">
+  <div class="contour-lines"></div>
+  <div class="container position-relative">
+    <span class="hero-kicker">Kuota Terbatas</span>
+    <h1 style="font-size:clamp(2rem,4.6vw,3.2rem)">Kontak & Pendaftaran</h1>
+    <p class="lead mb-0" style="max-width:600px; color:rgba(255,255,255,.85)">Isi formulir di bawah untuk bergabung dengan event terdekat, atau hubungi kami langsung untuk pertanyaan lain.</p>
+  </div>
+</header>
+<svg class="elev-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46 L0 30 L60 22 L140 34 L220 12 L300 26 L400 6 L520 24 L620 10 L720 28 L820 16 L940 30 L1040 8 L1120 22 L1200 14 L1200 46 Z"/></svg>
+
+<main class="container section">
+  <div class="row g-5">
+
+    <div class="col-lg-7">
+      <span class="eyebrow">Formulir</span>
+      <h2 class="section-title mt-2 mb-4">Pendaftaran Event</h2>
+      <div class="card p-4 shadow-sm">
+        <form id="formDaftar" onsubmit="return validasiForm()" novalidate>
+          <div class="mb-3">
+            <label for="nama" class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-control" id="nama" placeholder="Masukkan nama sesuai KTP">
+            <div class="text-danger mt-1 d-none small" id="errorNama">Nama tidak boleh kosong!</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" placeholder="contoh@email.com">
+              <div class="text-danger mt-1 d-none small" id="errorEmail">Format email salah atau kosong!</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="hp" class="form-label">Nomor WhatsApp</label>
+              <input type="tel" class="form-control" id="hp" placeholder="08xxxxxxxxxx">
+              <div class="text-danger mt-1 d-none small" id="errorHp">Nomor WhatsApp minimal 10 digit!</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="kategori" class="form-label">Kategori Pilihan</label>
+            <select class="form-select" id="kategori">
+              <option value="">-- Pilih Kategori Jarak --</option>
+              <option value="curug-7k">7K — Curug Cikaracak Loop (Bogor, Jawa Barat)</option>
+              <option value="bromo-15k">15K — Bromo Savana Loop (Probolinggo, Jawa Timur)</option>
+              <option value="dieng-plateau-18k">18K — Dieng Plateau Trail (Wonosobo, Jawa Tengah)</option>
+              <option value="merapi-21k">21K — Mt. Merapi Trail (Sleman, Yogyakarta)</option>
+              <option value="rinjani-rim-50k">50K — Rinjani Rim Trail (Lombok, NTB)</option>
+              <option value="merbabu-50k">50K — Merbabu Skyrace (Getasan, Semarang)</option>
+              <option value="dieng-caldera-85k">85K — Dieng Caldera Race (Wonosobo, Jawa Tengah, Syarat &amp; Ketentuan Berlaku)</option>
+              <option value="bts-100k">100K — BTS 100 (Bromo Tengger Semeru, Syarat &amp; Ketentuan Berlaku)</option>
+              <option value="rinjani100-100k">100K — Rinjani 100 (Sembalun, Lombok, Syarat &amp; Ketentuan Berlaku)</option>
+              <option value="batur-106k">106K — BTR Ultra Mt. Batur (Kintamani, Bali, Syarat &amp; Ketentuan Berlaku)</option>
+              <option value="mantra-116k">116K — Mantra 116 (Pasuruan–Malang, Syarat &amp; Ketentuan Berlaku)</option>
+              <option value="lawu-120k">120K — Siksorogo Lawu Ultra (Karanganyar, Syarat &amp; Ketentuan Berlaku)</option>
+            </select>
+            <div class="text-danger mt-1 d-none small" id="errorKategori">Silakan pilih kategori!</div>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="syarat">
+            <label class="form-check-label small" for="syarat">Saya menyatakan dalam kondisi sehat dan menyetujui syarat &amp; ketentuan race.</label>
+            <div class="text-danger mt-1 d-none small" id="errorSyarat">Kamu harus menyetujui syarat & ketentuan!</div>
+          </div>
+          <button type="submit" class="btn btn-flag w-100">Kirim Pendaftaran</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <span class="eyebrow">Info Langsung</span>
+      <h2 class="section-title mt-2 mb-4">Hubungi Kami</h2>
+
+      <div class="card p-3 mb-3 d-flex flex-row align-items-center gap-3">
+        <div class="fs-4">📍</div>
+        <div>
+          <b class="d-block small">Sekretariat</b>
+          <span class="text-soft small">Jl. Jetis Raya, Jetis, Wedomartani, Sleman, Yogyakarta</span>
+        </div>
+      </div>
+      <div class="card p-3 mb-3 d-flex flex-row align-items-center gap-3">
+        <div class="fs-4">📧</div>
+        <div>
+          <b class="d-block small">Email</b>
+          <span class="text-soft small mono">halo@trailrun.id</span>
+        </div>
+      </div>
+      <div class="card p-3 mb-3 d-flex flex-row align-items-center gap-3">
+        <div class="fs-4">💬</div>
+        <div>
+          <b class="d-block small">WhatsApp Admin</b>
+          <span class="text-soft small mono">+62 853-6286-2042</span>
+        </div>
+      </div>
+      <div class="card p-3 mb-4 d-flex flex-row align-items-center gap-3">
+        <div class="fs-4">🕐</div>
+        <div>
+          <b class="d-block small">Jam Layanan</b>
+          <span class="text-soft small">Senin–Jumat, 09.00–17.00 WIB</span>
+        </div>
+      </div>
+
+      <div class="card p-4" style="background:var(--forest-deep); color:#fff;">
+        <h6 class="font-display mb-2" style="font-size:1.15rem">Butuh Info Lebih Lanjut?</h6>
+        <p class="small mb-3" style="color:rgba(255,255,255,.8)">Lihat detail rute dan panduan persiapan sebelum mendaftar.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="rute.html" class="btn btn-sm btn-outline-forest">Lihat Rute</a>
+          <a href="edukasi.html" class="btn btn-sm btn-outline-forest">Panduan Persiapan</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="tr-footer">
+  <div class="container text-center">
+    <p class="mb-0 small">&copy; 2026 TrailRun ID</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+    // JS: Validasi Form Pendaftaran
+    function validasiForm() {
+        let isValid = true;
+
+        let nama = document.getElementById('nama').value;
+        let email = document.getElementById('email').value;
+        let hp = document.getElementById('hp').value;
+        let kategori = document.getElementById('kategori').value;
+        let syarat = document.getElementById('syarat').checked;
+
+        document.getElementById('errorNama').classList.add('d-none');
+        document.getElementById('errorEmail').classList.add('d-none');
+        document.getElementById('errorHp').classList.add('d-none');
+        document.getElementById('errorKategori').classList.add('d-none');
+        document.getElementById('errorSyarat').classList.add('d-none');
+
+        if (nama.trim() === "") {
+            document.getElementById('errorNama').classList.remove('d-none');
+            isValid = false;
+        }
+
+        if (email.trim() === "" || !email.includes("@")) {
+            document.getElementById('errorEmail').classList.remove('d-none');
+            isValid = false;
+        }
+
+        let hpDigits = hp.replace(/\D/g, '');
+        if (hpDigits.length < 10) {
+            document.getElementById('errorHp').classList.remove('d-none');
+            isValid = false;
+        }
+
+        if (kategori === "") {
+            document.getElementById('errorKategori').classList.remove('d-none');
+            isValid = false;
+        }
+
+        if (!syarat) {
+            document.getElementById('errorSyarat').classList.remove('d-none');
+            isValid = false;
+        }
+
+        if (isValid) {
+            alert("Pendaftaran berhasil! Kami akan menghubungi Anda via email atau WhatsApp.");
+        }
+
+        return isValid;
+    }
+</script>
+</body>
+</html>
